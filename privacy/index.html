@@ -139,8 +139,9 @@
 
       <p>
         O RotiCheck foi desenvolvido com foco em funcionamento local no
-        dispositivo e, na versão atual, não exige criação de conta para ser
-        utilizado.
+        dispositivo e não exige criação de conta para ser utilizado. Entrar
+        com uma conta Google é opcional e só é necessário para sincronizar as
+        rotinas entre aparelhos (recurso do plano Premium).
       </p>
     </section>
 
@@ -165,8 +166,10 @@
       </ul>
 
       <p>
-        Na versão atual, esses dados não são enviados automaticamente ao
-        desenvolvedor do RotiCheck.
+        Sem login, esses dados ficam somente no aparelho e não são enviados
+        ao desenvolvedor do RotiCheck. Se você entrar com sua conta Google e
+        usar a sincronização, uma cópia deles também passa a ser guardada na
+        nuvem, conforme descrito na seção 3.
       </p>
     </section>
 
@@ -179,13 +182,48 @@
       </p>
 
       <p>
-        O aplicativo não solicita nome, endereço, telefone ou outros dados
-        pessoais diretamente para permitir o uso das rotinas.
+        Se você optar por entrar com sua conta Google, o aplicativo recebe,
+        por meio do Google Firebase Authentication, o seu endereço de e-mail
+        e um identificador único da conta. Esses dados são usados apenas para
+        identificar a sua conta e separar os seus dados dos de outros
+        usuários.
       </p>
     </section>
 
     <section class="card">
-      <h2>3. Notificações e alarmes</h2>
+      <h2>3. Sincronização na nuvem (opcional, Premium)</h2>
+
+      <p>
+        Quando você está logado com Google e usa o plano Premium, o RotiCheck
+        sincroniza seus dados entre os seus aparelhos usando o Google Cloud
+        Firestore, em servidores na região de São Paulo, Brasil.
+      </p>
+
+      <p>Os dados sincronizados são:</p>
+
+      <ul>
+        <li>rotinas, títulos, descrições, datas, recorrências e horários;</li>
+        <li>versões anteriores da configuração de cada rotina (usadas no histórico);</li>
+        <li>conclusões de rotinas e o início do histórico;</li>
+        <li>um identificador gerado pelo app para cada aparelho, usado para saber qual aparelho fez cada alteração.</li>
+      </ul>
+
+      <p>
+        A comunicação com a nuvem é criptografada em trânsito. Cada usuário só
+        consegue acessar os próprios dados, por regras de segurança do
+        serviço. Os dados são usados exclusivamente para fazer o aplicativo
+        funcionar, e não para publicidade ou análise de comportamento.
+      </p>
+
+      <p>
+        Os títulos e descrições das rotinas são textos livres escritos por
+        você. Evite incluir neles informações que você não queira guardar na
+        nuvem.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Notificações e alarmes</h2>
 
       <p>
         O RotiCheck pode solicitar permissão para enviar notificações e
@@ -205,7 +243,7 @@
     </section>
 
     <section class="card">
-      <h2>4. Backup e restauração</h2>
+      <h2>5. Backup e restauração</h2>
 
       <p>
         O RotiCheck pode permitir que o usuário crie manualmente um arquivo de
@@ -231,11 +269,11 @@
     </section>
 
     <section class="card">
-      <h2>5. Anúncios, análise e rastreamento</h2>
+      <h2>6. Anúncios, análise e rastreamento</h2>
 
       <p>
-        Na versão atual, o RotiCheck não possui integração com plataformas de
-        publicidade e não exibe anúncios.
+        O RotiCheck não possui integração com plataformas de publicidade e não
+        exibe anúncios.
       </p>
 
       <p>
@@ -246,21 +284,21 @@
     </section>
 
     <section class="card">
-      <h2>6. Compartilhamento e venda de dados</h2>
+      <h2>7. Compartilhamento e venda de dados</h2>
 
       <p>
         O RotiCheck não vende os dados das rotinas dos usuários.
       </p>
 
       <p>
-        Na versão atual, os dados armazenados localmente pelo aplicativo não
-        são enviados automaticamente a anunciantes ou terceiros pelo
-        desenvolvedor do RotiCheck.
+        Os dados não são enviados a anunciantes. O Google, por meio do Firebase,
+        atua como prestador de serviço que armazena os dados sincronizados em
+        nome do RotiCheck, sem usá-los para outros fins.
       </p>
     </section>
 
     <section class="card">
-      <h2>7. Feedback e contato</h2>
+      <h2>8. Feedback e contato</h2>
 
       <p>
         Caso o usuário envie voluntariamente uma mensagem de suporte, feedback
@@ -276,7 +314,7 @@
     </section>
 
     <section class="card">
-      <h2>8. Retenção e exclusão</h2>
+      <h2>9. Retenção e exclusão</h2>
 
       <p>
         Os dados locais permanecem armazenados no dispositivo enquanto forem
@@ -290,6 +328,16 @@
       </p>
 
       <p>
+        Os dados sincronizados na nuvem ficam guardados enquanto a conta
+        existir. Para excluí-los, use <strong>Configurações, Excluir
+        conta</strong> dentro do aplicativo: isso apaga os dados da nuvem e a
+        conta. Também é possível pedir a exclusão sem abrir o app, pela página
+        <a href="../excluir-conta/">Excluir conta e dados</a>. Os dados locais
+        do aparelho não são apagados pela exclusão da conta, e podem ser
+        removidos limpando os dados do app ou desinstalando-o.
+      </p>
+
+      <p>
         A limpeza dos dados do aplicativo nas configurações do Android ou a
         desinstalação do RotiCheck também pode remover os dados armazenados
         localmente, salvo quando houver mecanismos externos de backup ou
@@ -298,7 +346,7 @@
     </section>
 
     <section class="card">
-      <h2>9. Serviços da Google Play e do Android</h2>
+      <h2>10. Serviços do Google e do Android</h2>
 
       <p>
         A distribuição do RotiCheck é realizada por meio da Google Play e o
@@ -306,14 +354,14 @@
       </p>
 
       <p>
-        A Google e outros serviços utilizados pelo dispositivo podem tratar
-        determinados dados de acordo com suas próprias políticas de
-        privacidade, de forma independente do RotiCheck.
+        O Google Play, o login com Google e o Firebase são serviços do Google,
+        que podem tratar determinados dados de acordo com suas próprias
+        políticas de privacidade, de forma independente do RotiCheck.
       </p>
     </section>
 
     <section class="card">
-      <h2>10. Crianças e adolescentes</h2>
+      <h2>11. Crianças e adolescentes</h2>
 
       <p>
         O RotiCheck não foi desenvolvido com o objetivo de coletar
@@ -328,7 +376,7 @@
     </section>
 
     <section class="card">
-      <h2>11. Alterações nesta Política de Privacidade</h2>
+      <h2>12. Alterações nesta Política de Privacidade</h2>
 
       <p>
         Esta Política de Privacidade poderá ser atualizada quando o RotiCheck
@@ -338,14 +386,14 @@
 
       <p>
         Caso sejam adicionados futuramente recursos como publicidade, serviços
-        de análise, faturamento ou outras integrações de terceiros, esta política
-        será revisada quando necessário para refletir o funcionamento real do
+        de análise ou outras integrações de terceiros, esta política será
+        revisada quando necessário para refletir o funcionamento real do
         aplicativo.
       </p>
     </section>
 
     <section class="card">
-      <h2>12. Contato</h2>
+      <h2>13. Contato</h2>
 
       <p>
         Para dúvidas sobre esta Política de Privacidade, solicitações
@@ -361,7 +409,7 @@
 
     <footer>
       <p><strong>RotiCheck</strong> — Sua rotina, no seu ritmo.</p>
-      <p>Última atualização: 3 de outubro de 2026.</p>
+      <p>Última atualização: 17 de dezembro de 2026.</p>
     </footer>
 
   </main>
